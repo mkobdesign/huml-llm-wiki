@@ -1,0 +1,38 @@
+{
+  "name": "huml-llm-wiki",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LLM-maintained knowledge wiki for huml Health UX research",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "ingest": "npx ts-node --project tsconfig.scripts.json scripts/ingest.ts",
+    "query": "npx ts-node --project tsconfig.scripts.json scripts/query.ts",
+    "lint": "npx ts-node --project tsconfig.scripts.json scripts/lint.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.52.0",
+    "@tailwindcss/typography": "^0.5.15",
+    "clsx": "^2.1.1",
+    "dotenv": "^16.4.5",
+    "gray-matter": "^4.0.3",
+    "lucide-react": "^0.468.0",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^9.0.1",
+    "remark-gfm": "^4.0.0",
+    "tailwind-merge": "^2.5.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.0"
+  }
+}

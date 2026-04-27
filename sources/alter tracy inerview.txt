@@ -1,0 +1,224 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 Meeting Title: Huml experience chat\
+Date: Apr 16\
+Meeting participants: Mike O'Brien, Tfoust\
+\
+Transcript:\
+ \
+Me: Hello there! Oh look, I haven't turned my speakers on. Great look. All right. There we go. Hey Tracy.  \
+Tracy: Recording in progress.  \
+Me: Can you hear me all right?  \
+Tracy: Yeah, I was just walking through the office, so I wanted to go in the conference room.  \
+Me: Got you, thank you. How you doing?  \
+Tracy: What's going on? I'm good. How are you?  \
+Me: How are you? I'm doing quite well. Jenna said some wonderful things. Quote, they're my favorite people. She's my favorite customer. Yeah.  \
+Tracy: Oh, that's so sweet.  \
+Me: Yeah. So I'm very happy to talk with you. Jenna is fantastic.  \
+Tracy: Yeah, we feel the same way. She's so helpful.  \
+Me: Yeah. Love to hear that. So thank you so much for being willing to chat with me. I know it's like 8:30 your time.  \
+Tracy: Yeah.  \
+Me: It's early, so thank you.  \
+Tracy: Well, that's okay. Yeah, but, yeah, I was curious about what the meeting was for, because we do have a check-in with Jenna at, like, 11, so I wanted. I was interested about it.  \
+Me: Right. Yeah. So my goal here is to understand sort of. In that team meeting. I'll be there and I'll be more of a fly on the wall. And I won't be asking too many questions just yet. I'm mostly going to hear how things go. And my job is to figure out how to make things go better in general. So I lead user experience at Huml. So I'll be helping to redesign. Or rather add to the current application that you're using. Huml for your facility, as well as implementing a mobile app for patients who were just discharged and now have their phones.  \
+Tracy: Oh, cool.  \
+Me: Yeah, yeah. So I'll be asking you more questions about your experience with Huml now and yeah, I'll be a little more quiet later. So if you're okay with it, love to get into it.  \
+Tracy: Okay. Yeah, absolutely.  \
+Me: Yeah. Absolutely. Okay, great. So I want to start off with just like. Basic stuff. What do you think Huml does well for you now?  \
+Tracy: Huml does well.  \
+Me: And you can say nothing. It doesn't matter. I'm not taking anything personally. Yeah, I just want to lead up.  \
+Tracy: No, no, no. No, I like it. I like the reports that it generates. Like, that's really cool. I like that it syncs with khipu. That's really neat. I like being able to, like, pull the reports and show it to the clients. They really like that instead of, like, curious, like, where all their, like, data goes or whatever.  \
+Me: Great. I. Really like your. Book and show it to. S. I really like. That. Work.  \
+Tracy: I like. Yeah, I like the way the reports look. That's neat. What does it do? Well.  \
+Me: Are there any parts of that report that are especially helpful for you to show your clients?  \
+Tracy: I like the sleep one a lot. I like the heart rate one a lot. The mood one doesn't make a ton of sense to me. It just doesn't. Like, I don't know.  \
+Me: To me. It's double. Okay.  \
+Tracy: It just doesn't make a ton of sense.  \
+Me: Yeah, yeah, yeah. I mean how are we measuring mood anyway?  \
+Tracy: Yeah, right. I have, like, a client who's just, like, more monotone, right? And it says her mood's always down. But she says that, like, that's just the way she sounds.  \
+Me: I. M just looking at her voice. Yeah, yeah. Okay, so it's easier. Right. Okay. Okay. So the accuracy there maybe feels less than ideal.  \
+Tracy: You know? Yeah.  \
+Me: Cool. Cool. Okay. What are there any parts of that report that you. Are there any other parts that don't work or don't really make sense to you?  \
+Tracy: I'm trying to pull one up right now so I can pull up my. Clients really quick.  \
+Me: Great. Great. Is it easy enough to get to this report or is that feeling?  \
+Tracy: Yeah, there's just, like, a Huml tab in kipu. It's great.  \
+Me: Cool? And keepu is your mess, I'm assuming.  \
+Tracy: Yeah.  \
+Me: Okay. Great. How do you spell that?  \
+Tracy: Okay.  \
+Me: Okay. Great.  \
+Tracy: Yeah, I like the sleep ones. Like, they have, like, a daily, like, summary. Which is neat. I like that it's like. Tracks their stubs. The, like, it never has, like, the temperature or the blood oxygen on there.  \
+Me: Okay. Part of the daily report thing.  \
+Tracy: Yeah. I mean, it's on there, but it just says not enough data, but they've been wearing it for, like, eight hours. So it's like, I don't know.  \
+Me: Yeah. Yeah. Okay. Okay, cool. I'll get into that. What would that help you do? What would that information help you? Like make a decision?  \
+Tracy: Like, particularly helpful, but, like, it. It, like, shows that it's, like, an option there for it. So I'm curious, like, why it's not, like, pulling that data?  \
+Me: I say, I say.  \
+Tracy: So, like, either, like. Use it or not, but, like. It's just, like, not particularly like it. When I pull the report showed to the clients, they're like, why isn't this there? And I'm like.  \
+Me: Why is this broken? Yeah, yeah, yeah. Okay. Okay. I see how that could look. Not so great.  \
+Tracy: Yeah. Yeah.  \
+Me: So with that sleep data and steps, the parts that you appreciate, what does that help you. To help you make decisions or just kind of helps facilitate the conversation?  \
+Tracy: It doesn't necessarily guide decisions, but it, like, gives the clinical team a better picture of, like, how client's doing.  \
+Me: Okay.  \
+Tracy: And it can help with, like, some reality testing with clients that are, like, swearing up and down that they're not sleeping and, like, we can show them the, like, sleep report, which kind of just contributes to client care.  \
+Me: Okay. So it's like a grounding signal to compare against or self reported well-being.  \
+Tracy: Yeah, we haven't, like, I. We have not used it for utilization review yet.  \
+Me: What sort of utilization reveal look like?  \
+Tracy: Like, billing. Our clients insurance based on, like, how they're doing.  \
+Me: Okay, okay, great. So you haven't used it for that. Something that's something that you want to use. Or rather would help you.  \
+Tracy: Potentially. I think, like, with specific instances and specific clients, it could help with, like, getting more authorization or not. But right now, like, my main pain point is, like, getting the clients to wear them.  \
+Me: Okay. Okay. What are their concerns there?  \
+Tracy: They're like, where's the data going? You know, they're like, no, thank you. They don't want to, like, talk into the watch. Also, the watch loses charge fairly quickly. It doesn't like. I know Jenna said, like, 16 hours, but we're, like, charging it, like, twice a day.  \
+Me: Wow. Okay, that's considerable. Considerably bad.  \
+Tracy: Yeah. Like, we take it at morning meds if they even wear. We take it at morning meds, charge it, give it back to them, and then we have to take it at dinner time, charge it, give it back to them before sleep.  \
+Me: Necess. Arily. Okay, if you could guesstimate how many patients, what like percentage of patients actually are willing to wear it? What do you think that would be?  \
+Tracy: I mean, the ones that are willing to wear, like, 70, like most of them are willing to, but, like, they'll. It'll die and they'll just, like, not put it back on.  \
+Me: Yeah, yeah. I mean, same with my ring.  \
+Tracy: Yeah.  \
+Me: My. Okay, so when they're the 25% that don't, are they avoiding, what kind of questions do they have? Like about their day?  \
+Tracy: Let me just say no, absolutely not. Some of them have, like, sensory issues. Some of them. Yeah, some of them will just say no.  \
+Me: Yeah. Yeah.  \
+Tracy: And it's, like, all within their rights to say no.  \
+Me: Okay. Yeah.  \
+Tracy: You know?  \
+Me: Absolutely. Is there something that you feel like. You kind of need to make happen or is just like, all right, big what?  \
+Tracy: No, I'm not going to force a single client to, like, put do anything they don't want to.  \
+Me: Yeah.  \
+Tracy: Say with, like. Yeah, like anything. They have, like. We can't, like, make them do anything. Like, client rights we need to respect.  \
+Me: Exactly. Yeah. Yeah, for sure.  \
+Tracy: I would like, as much as I would like them to wear these, like, really religiously.  \
+Me: Yeah. I got it. I. Get that. Okay. Are there, is there any data that you're not getting from Huml that would. Like fuel your understanding or grounding of how a patient's doing?  \
+Tracy: Yeah. I mean, if maybe we had, like, more of, like, the mood report, like, if we had more of the, like, data behind it. Like, explaining why that, like, it. They have, like, a medium mood score or whatever.  \
+Me: What. S funny. Why? Tor. N over the mouth. Okay. So. For the example for the monodome person, it's like if it's said to you, oh, their voice was low and droll or something. You can be like, well, I know that this mood isn't accurate or something like that. Is that of how.  \
+Tracy: Yeah. Yeah, for sure. I think so. Like, it would just be, like, cool to look at. I don't know. Right? Like, because I don't have, like, that data yet. I don't know what, like, implementation of that data looks like just yet.  \
+Me: Partic. Ipant people. Look at? I don't. Know. That. Imp. Lementation of that. Data. Okay. Okay. So some clarity around what is being used to calculate these things would probably.  \
+Tracy: The voice biomarkers for sure.  \
+Me: Okay. Okay. For sure. Are there any other parts of it that feel like. A sort of black box that is confusing?  \
+Tracy: No, it's, like, super easy to use. You know, it's, like, not hard. It's, like, really easy to pair. I have, like, four people parent watches for all six house, six of our houses. It's pretty easy.  \
+Me: Okay, great. Love this. So. You mentioned before about the utilization review with insurance in order to, you know, get approval for care. How are you using any Huml data for that right now? Okay. Okay. Is there any of the data that would be like useful as ammunition to get care? If you could get it in a different format or summarize or anything like that. We can go wish list. Like what would be best?  \
+Tracy: I don't know. I think that'll be a good question for our clinicians that you'll be meeting with that. 11.  \
+Me: Okay.  \
+Tracy: I really just, like, hand the watches out, pair them, make sure that they are. Like, do our best to wear them. I, like, supervise the staff that's required to, like, charge the watches.  \
+Me: Okay. Gotcha. Gotcha. And then, so, so eight hours on a charge, you said. So it's a half day. And then they, they charge, then they forget to put it back on sometimes. Or they're just. Like, screw it.  \
+Tracy: Yeah. Yeah, definitely.  \
+Me: How often do you think that's kind of happening?  \
+Tracy: Pretty frequently, because even, like, my clients that will put them on, they'll. They'll just, like, charge it and not put it back on. And so it's kind of like a daily thing. Like, I have to remind them to make sure that the watches are charged. We put them on.  \
+Me: Okay. Okay. So if you're not, if you don't like see their them without it on, they're not going to be, they're not going to get it back on sometimes. Yeah. So that's kind of adding to. Your, you know, smaller task list, which is probably annoying. Great.  \
+Tracy: It'd be cool if, like, kibu automatically pair to watch. I know that's, like, hard. That's. That's gonna be challenging. It would be cool if, like, as soon as we had an intake, they had to watch that was paired. Or, like, we have to, like, unpair a watch from a client that has discharged. They're, like, out of khipu. Also, we, like, a lot of challenges with, like, clients going from. We have six houses, right? And clients will go from, like, one house to another house and, like, they'll still be paired to the old watch, but they won't show up in our current senses at, like, one particular house. It happens a lot with our.  \
+Me: Yeah.  \
+Tracy: IRT programs. So, like, our intensive residentials. They'll start at either our San Diego location or San Juan location, and then they'll step down.  \
+Me: Okay. Gotcha. So, so it's, it's basically, it's tracking them fine in one house. They move to another. And then the, their data is not showing up in the new house. Is it still being maintained in the old one?  \
+Tracy: I don't know.  \
+Me: Okay.  \
+Tracy: I. Don't. They're out of keepu, right? Which is where they're out of keepu and my old location. So I. I could go into their closed out chart and look to see if the report is still being fed into there. It's not. Like super time efficient.  \
+Me: Yeah, yeah. Okay. So it doesn't sound like they're being discharged or just moved to a different location. And then.  \
+Tracy: They're discharged. They're discharged from that location. They get a brand new medical record number.  \
+Me: I see. Okay. Okay. Got you. I'm still.  \
+Tracy: But name date of birth, email address, all the same.  \
+Me: Okay. So the fact that it's not automatically feeding data to the right place is making for an issue where one, you don't have data. Two, if you want to get that data, you'd have to like repair the watch and set them up again. Essentially.  \
+Tracy: Yeah, exactly. Which is fine, because we leave the watches. I'm not, like, tripping on. Repairing a watch. That's easy. But what's challenging is that, like, getting them to show up in the proper location in the proper senses.  \
+Me: Just. Different. Types of. Different. Services.  \
+Tracy: When they're, like, present in khipu, I see, like, one, two, three, four, five, six clients.  \
+Me: Right.  \
+Tracy: And then, like, they're obviously out of my San Diego location, but they're not showing up in my, like. In my homo senses.  \
+Me: Okay.  \
+Tracy: And I'll hit sync with kibu a couple times. And, like, yeah, I don't. And then I just give up the email, Jenna. I don't know.  \
+Me: I get that. I'll probably do the same.  \
+Tracy: Yeah.  \
+Me: Okay. Great. The, like you've already given me like I had a task list of things to.  \
+Tracy: Yeah. If you don't mind once.  \
+Me: Look. This is great. This is so, so helpful. I see why Jenna suggested you be the first person I speak with first person from the care staff.  \
+Tracy: Thank you, Mike. Sure.  \
+Me: Yeah, yeah, yeah, yeah. Great.  \
+Tracy: You have the most complaints for Miss Jen. Na.  \
+Me: Please. Keep going. I'm like, I'm a funnel.  \
+Tracy: Yeah, he's the. Best.  \
+Me: For the complaints. Like, you give them to me and then I'll transform them into a solution. At least that's the goal.  \
+Tracy: Yeah. Yeah. She always helps, too. It's very, very helpful to work with her.  \
+Me: Love to hear this. Love to hear it. So. Part of what I will be. Doing is helping to facilitate. A patient's experience after they've been discharged and are. In, you know, different levels of treatment. And part of this is going to be giving them once they have access to their phones again. Giving them an app on their phone that will sync with a watch that they can keep on them. Like imagine they keep that same watch or rather one that's very similar. That they can keep and then see their own stats, right? And have their family stay sort of aware of their well-being. Given the concern with. Sort of. The 25% that don't want to wear it that any of that 25% would be more likely to wear it if they were sort of, they could see all the data and it was on their phone.  \
+Tracy: Maybe. Maybe. Maybe not. The hard nose I've gotten have been like, I don't want to be tracked. And I have, like, paranoid, like, client. You know, I have, like, mental health patients.  \
+Me: So. Are you, do you keep in touch with. I guess. Is, is there any way that you keep in touch with this discharge patients? You get updates on them.  \
+Tracy: I have, like, an outreach team. I do have an alumni coordinator.  \
+Me: Okay.  \
+Tracy: I do. And alter has an app that. Like, we use.  \
+Me: Okay. That they sort of do sort of check-ins or communication with their admin on. I'm sorry, alumni.  \
+Tracy: They have. Like. Sorry. I have a staff texting me.  \
+Me: No worries, no worries.  \
+Tracy: Okay, go ahead.  \
+Me: Maybe you can tell me about like if you had biometric signals like in real time, would that change how you follow up? With someone or how you talk with someone?  \
+Tracy: Yumino is, like, pushed to us.  \
+Me: Yeah.  \
+Tracy: And that's. So we don't have, like, we have an alumni's coordinator, and her job is to coordinate these, like, monthly.  \
+Me: We have. Different.  \
+Tracy: These monthly, like, group, like, group therapy sessions.  \
+Me: Okay, gotcha.  \
+Tracy: So it wouldn't be. Like. Following up with them based on their data. Is it necessarily. Something I'm looking for? That would be, like, adding a whole new position, like, two or a whole new, like, portion of the alumni's coordinator position.  \
+Me: Gotcha. I'm curious if. I'm curious if the alumni would appreciate having essentially like a version of what you have for inpatient if they might appreciate the same type of data for them. Would it be okay for me to speak with anybody from your alumni team to see if they would be help appreciated?  \
+Tracy: Well, my alumni team is just one person. Her name's brandy. I can. We can. Let's talk about it at the meeting, because there are some, like. There are some things that, like, need to be taken into consideration before we, like, start talking to old clients.  \
+Me: Okay. Yeah. Yeah, like privacy concerns.  \
+Tracy: Yeah.  \
+Me: Cool. Okay. Yeah, we'll make sure we're done.  \
+Tracy: Us having access to, like, private health information after they discharge.  \
+Me: That is that generally a no-go then like seeing their heart rate, sleep, etc.  \
+Tracy: Yeah.  \
+Me: Yeah. Reasonably so.  \
+Tracy: Because they're not in our care anymore. I'm not saying it's not possible. I just mean, like, that. That seems. That seems wrong to me as somebody that's worked in the industry for five years.  \
+Me: Yeah. Yeah. Okay. So my preamble, I don't know why I skipped the preamble. I should have let you know that when I asked these questions, I'm gonna do the beginner's mind thing and ask things as though. As though it's my first day on earth and with morals I'm not I'm doing this in a way to not get my opinion in the way and to hear how you speak while you're out really how you think and hear how like the sort of mental model. So if you hear me say anything that's. Like why don't you want to see their data? It's not because I think it's reasonable to look at that.  \
+Tracy: That's fine.  \
+Me: Cool. Just want to make sure yeah, just want to make sure there's like trust that I'm reasonable human being here cool okay great so.  \
+Tracy: Of course.  \
+Me: Can you tell me a bit about before their discharge what it looks like? For the patient's care journey at that stage we'll say last 72 hours before they discharge. And like what you're concerned with.  \
+Tracy: What are they up to? The clients are typically. They're getting, like, refills and medications. They're meeting with their therapist. We're having, like, a final, like. Like, we call it a rock out group. We, like, tell them lots of, like, warm, fuzzy things about them.  \
+Me: Reason. S. About. Them.  \
+Tracy: Try and, like, amp them up before they leave. It's pretty much it. And they do group. They get, like, kind of like a card from altar.  \
+Me: Okay what's on that card?  \
+Tracy: Just as, like, thanks for being here. All the staff sign.  \
+Me: Oh sweet okay.  \
+Tracy: That. Yeah, it's pretty sick.  \
+Me: Leaving on a real warm note.  \
+Tracy: We would like them to. Yeah.  \
+Me: Yeah okay so so. I hear that there's a pattern occasionally where people's families will be invited in and given sort of a grip on whether what their journey might look like from now on is that happening at your. Locations okay okay. Are you ever notified about how they're doing after they're discharged in any capacity from alumni or from anybody? Okay.  \
+Tracy: If they need to come back, they'll call.  \
+Me: Right okay. Okay for sure. Are there any sort of warning signals before they're discharge that are. Particularly. Helpful for you to make a decision about like oh maybe this person can't be discharged.  \
+Tracy: Like, instances of self-harm instances of suicidal ideation instances. I mean. No. I mean, they're. They're gonna be like, right. Like, regular things that were, are typically alarming.  \
+Me: Okay. Okay so yeah yeah that you know.  \
+Tracy: You know?  \
+Me: How they're acting any self purported like lack of wellbeing stuff like that I mean that yeah that's a concern every day right so is there any data from Huml that can help that helps you know when there's an issue? Any of these issues happening and I'm not talking about necessarily in the three days before they're discharged but like.  \
+Tracy: Right. I actually don't know, like, right? Like, I don't know if there. There aren't, like, a ton of precursors. Like, I'll have clients who are, like, absolutely fine, and then all of a sudden they're, like, trying to jump out of a window. It just depends.  \
+Me: Okay.  \
+Tracy: You know?  \
+Me: So. When. When there's an anomaly are you currently getting any real time notifications in Huml when.  \
+Tracy: Anomaly emails. I'm gonna be so honest. I I filter them. I'm like, bye.  \
+Me: Okay okay you're not reading them at all. Okay what about them is.  \
+Tracy: They're just like, they're frequent, you know? And I'm like, I can't. Yeah. And so.  \
+Me: Gotcha.  \
+Tracy: I think they'd be good for, like, the. Particular. Clients, like therapists to read, but not, like, I don't need to know, like, what. All 36 of my clients are up to. They're like, you know what I mean?  \
+Me: Okay is it like right now one email per update per per client anomaly. Yeah yeah so are you how many how many per day ish are you getting?  \
+Tracy: Yeah. I don't know. I filter them. Like, after the, like, fourth or fifth day, I was like, I can't. I cannot.  \
+Me: Okay. So.  \
+Tracy: I already get, like, a thousand emails, and I was like, I I truly did not have the ability to. Read them, let alone take action on them.  \
+Me: I feel you I have to turn off the the amount of unread emails on my thing because I'm like this is stressing me out I get it. Yeah yeah so okay so. Would something like a once a day digest of all anomalies be more.  \
+Tracy: Oh, that'd be cool. I'd be more. Way more interested in that.  \
+Me: Yeah okay is that something that you you think you'd end up filtering is it like you know I start my day with this it's all good or end of day.  \
+Tracy: Yeah. Like, I probably wouldn't filter that then.  \
+Me: Okay okay cool we got to give it a different name so it doesn't hit your filter wall automatically.  \
+Tracy: Yeah, yeah, for sure.  \
+Me: Okay cool this is helpful I want to check the time okay we have four minutes. Thank you so much for meeting with me youe've been extremely helpful already. A couple things I want to give you a chance to say like anything that just is the worst I want to give you a moment to vent about anything that you might want.  \
+Tracy: I don't. Like how when I'll pair a watch, and then I'll. And I'll, like, assign a client a check-in because I, like, want them to, like, talk into it right away. It won't show up for, like, like.  \
+Me: Yes.  \
+Tracy: Some quite some time.  \
+Me: Okay okay.  \
+Tracy: That's. That's kind of like a bummer because I. Like, especially if I'm, like, doing a demo, I'm trying to get the clients excited about it. I'm like, well, I don't know. It's supposed to be popping up now.  \
+Me: So your first.  \
+Tracy: Talk about your day.  \
+Me: Right right so their first experience it with it is an error and you're just like this looks this is annoying.  \
+Tracy: Yeah. And I'm like, we'll just wear it. It'll ask you again tonight, you know?  \
+Me: Okay okay got you on that thank you thank you you've given me so so much to work with would you be open to another conversation like this. In say a month or something like that.  \
+Tracy: Yeah, definitely.  \
+Me: Yeah oh that's wonderful thank you so much. Really really appreciate your help I'll see you a little later today.  \
+Tracy: Okay, sick. Thank you so much, Mike.  \
+Me: Thanks again thank you bye. }
