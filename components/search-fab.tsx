@@ -1,0 +1,205 @@
+"use client";
+
+import { useState, useEffect, useRef, useCallback } from "react";
+import { useRouter } from "next/navigation";
+import { Search, X } from "lucide-react";
+import { TypeBadge } from "@/components/type-badge";
+import { cn } from "@/lib/utils";
+import type { PageType } from "@/lib/wiki-types";
+
+interface SearchResult {
+  slug: string[];
+  title: string;
+  type: PageType;
+  summary: string;
+  tags: string[];
+}
+
+export function SearchFAB() {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState<SearchResult[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (open) {
+      setTimeout(() => inputRef.current?.focus(), 50);
+    } else {
+      setQuery("");
+      setResults([]);
+      setActiveIndex(-1);
+    }
+  }, [open]);
+
+  const search = useCallback((q: string) => {
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    if (!q || q.length < 2) {
+      setResults([]);
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    debounceRef.current = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+        setResults(data);
+        setActiveIndex(-1);
+      } finally {
+        setLoading(false);
+      }
+    }, 180);
+  }, []);
+
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const val = e.target.value;
+    setQuery(val);
+    search(val);
+  }
+
+  function navigate(result: SearchResult) {
+    router.push(`/wiki/${result.slug.join("/")}`);
+    setOpen(false);
+  }
+
+  function handleKeyDown(e: React.KeyboardEvent) {
+    if (e.key === "Escape") {
+      setOpen(false);
+      return;
+    }
+    if (!results.length) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveIndex((i) => Math.min(i + 1, results.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIndex((i) => Math.max(i - 1, 0));
+    } else if (e.key === "Enter" && activeIndex >= 0) {
+      e.preventDefault();
+      navigate(results[activeIndex]);
+    }
+  }
+
+  // Close on outside click
+  useEffect(() => {
+    if (!open) return;
+    function handleClick(e: MouseEvent) {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, [open]);
+
+  // Global "/" shortcut to open
+  useEffect(() => {
+    function handleKey(e: KeyboardEvent) {
+      if (e.key === "/" && !open && (e.target as HTMLElement).tagName !== "INPUT") {
+        e.preventDefault();
+        setOpen(true);
+      }
+    }
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [open]);
+
+  return (
+    <div ref={containerRef} className="fixed top-4 right-4 z-50 flex items-start justify-end gap-2">
+      {/* Search panel — expands to the left of the FAB */}
+      {open && (
+        <div className="w-96 rounded-xl border border-white/10 bg-[#0a1628]/95 backdrop-blur-md shadow-2xl overflow-hidden">
+          {/* Input */}
+          <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/8">
+            <Search size={16} className="text-slate-400 shrink-0" />
+            <input
+              ref={inputRef}
+              value={query}
+              onChange={handleChange}
+              onKeyDown={handleKeyDown}
+              placeholder="Search wiki…"
+              className="flex-1 bg-transparent text-base text-white placeholder:text-slate-500 outline-none pl-2"
+            />
+            {loading && (
+              <span className="w-3.5 h-3.5 rounded-full border-2 border-blue-400/40 border-t-blue-400 animate-spin shrink-0" />
+            )}
+          </div>
+
+          {/* Results */}
+          {results.length > 0 && (
+            <ul className="max-h-96 overflow-y-auto py-1">
+              {results.map((r, i) => (
+                <li key={r.slug.join("/")} >
+                  <button
+                    onClick={() => navigate(r)}
+                    onMouseEnter={() => setActiveIndex(i)}
+                    className={cn(
+                      "w-full text-left px-3 py-2.5 transition-colors",
+                      i === activeIndex ? "bg-blue-600/20" : "hover:bg-white/5"
+                    )}
+                  >
+                    <div className="flex items-center gap-2 mb-0.5">
+                      <span className="text-sm font-medium text-white truncate flex-1">
+                        {highlightMatch(r.title, query)}
+                      </span>
+                      <TypeBadge type={r.type} />
+                    </div>
+                    <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                      {r.summary}
+                    </p>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {/* Empty state */}
+          {!loading && query.length >= 2 && results.length === 0 && (
+            <p className="px-3 py-4 text-xs text-slate-500 text-center">
+              No results for &ldquo;{query}&rdquo;
+            </p>
+          )}
+
+          {/* Hint */}
+          {query.length < 2 && (
+            <p className="px-3 py-3 text-xs text-slate-600 text-center">
+              Type at least 2 characters
+            </p>
+          )}
+        </div>
+      )}
+
+      {/* FAB button — always on the right */}
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className={cn(
+          "w-11 h-11 rounded-full flex items-center justify-center shadow-lg transition-all duration-200 shrink-0",
+          "bg-blue-600/90 hover:bg-blue-500 border border-blue-400/30",
+          "text-white backdrop-blur-sm",
+          open && "bg-slate-700/90 hover:bg-slate-600 border-slate-500/40"
+        )}
+        aria-label={open ? "Close search" : "Search (/)"}
+      >
+        {open ? <X size={18} /> : <Search size={18} />}
+      </button>
+    </div>
+  );
+}
+
+function highlightMatch(text: string, query: string) {
+  if (!query) return text;
+  const idx = text.toLowerCase().indexOf(query.toLowerCase());
+  if (idx === -1) return text;
+  return (
+    <>
+      {text.slice(0, idx)}
+      <mark className="bg-blue-500/30 text-blue-200 rounded-sm">{text.slice(idx, idx + query.length)}</mark>
+      {text.slice(idx + query.length)}
+    </>
+  );
+}
