@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { ChevronRight, Microscope, Palette, Box, Users, Activity, BookOpen, Layers, Home } from "lucide-react";
+import { ChevronRight, Microscope, Palette, Box, Users, Activity, BookOpen, Layers, Home, Network } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DIR_LABELS, DIR_ORDER } from "@/lib/wiki-types";
 import type { WikiPage } from "@/lib/wiki-types";
@@ -126,6 +126,21 @@ export function Sidebar({ groups }: SidebarProps) {
             currentPath={pathname}
           />
         ))}
+
+        <div className="pt-2 mt-2 border-t border-bg-border">
+          <Link
+            href="/graph"
+            className={cn(
+              "flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors",
+              pathname === "/graph"
+                ? "bg-brand-purple/15 text-brand-purple-light border border-brand-purple/20"
+                : "text-text-secondary hover:text-text-primary hover:bg-bg-hover"
+            )}
+          >
+            <Network size={14} />
+            <span>Graph Viewer</span>
+          </Link>
+        </div>
       </nav>
 
       {/* Footer */}
