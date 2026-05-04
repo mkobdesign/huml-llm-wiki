@@ -4,13 +4,97 @@ Searchable catalog of all wiki pages. Run `npm run ingest <source>` to add pages
 
 <!-- Pages are added automatically by the ingest script -->
 
-- [Tracy Interview — Alter Residential Care Staff (Apr 2025)](research/tracy-alter-interview-2025-04) — Interview with Tracy (Alter residential care staff) on Huml day-to-day use, pain points, and wishlist
-- [Residential Care Staff (Ops Lead)](entities/residential-care-staff) — Non-clinical operations staff who pair watches, supervise charging, and triage Huml-Kipu issues
+- [Tracy Interview — Alter Residential Care Staff (Apr 2025)](research/tracy-alter-interview-2025-04) — Tracy (Alter ops lead) two-interview synthesis — Kipu/reports work; battery, anomaly emails, mood opacity, episode-transition sync break
+- [Residential Care Staff (Ops Lead)](entities/residential-care-staff) — undefined
 - [Kipu Integration](product/kipu-integration) — Huml's integration into the Kipu EMR as a tab; carries reports and client identity sync
-- [Anomaly Email Alerts](product/anomaly-email-alerts) — Current per-anomaly email alert stream; high volume leads to filter-to-trash behavior
-- [Voice Check-in](product/voice-check-in) — On-watch voice check-in prompts used for voice biomarker capture; first-run latency hurts demos
-- [Voice Biomarkers](signals/voice-biomarkers) — Voice-derived mood/affect signal from on-watch check-ins; currently low-trust due to false positives
+- [Anomaly Email Alerts](product/anomaly-email-alerts) — undefined
+- [Voice Check-in](product/voice-check-in) — undefined
+- [Voice Biomarkers](signals/voice-biomarkers) — Voice biomarkers — Canary Speech-powered; 9yr validation; sensitivity 0.61/specificity 0.70 vs. GAD-7/PHQ-8
 - [Watch Battery & Compliance Friction](design/watch-battery-compliance-friction) — Battery life shortfall drives twice-daily charging and frequent non-wear gaps after charge
-- [Alert Fatigue in Huml's Current Notification System](design/alert-fatigue) — Design principle: current per-anomaly email stream is filtered to trash; redesign requires role routing and digests
-- [Post-Discharge Data Ethics](design/post-discharge-data-ethics) — Ethical constraints on facility-side access to biometric data after a client is discharged
-- [Discharge Transition](concepts/discharge-transition) — The discharge window (last ~72 hours) and its care rituals at a residential SUD facility
+- [Alert Fatigue in Huml's Current Notification System](design/alert-fatigue) — undefined
+- [Post-Discharge Data Ethics](design/post-discharge-data-ethics) — undefined
+- [Discharge Transition](concepts/discharge-transition) — undefined
+- [US Mental Health & SUD Market Context (2025)](research/sud-mental-health-market-2025) — US mental health & SUD market sizing, access/affordability gaps, clinician shortage — context for huml's TAM and care-team integration
+- [Talkspace](analogous/talkspace) — Largest in-network virtual mental-health platform; AI provider-assist tools (Insights, smart notes, risk algorithm), Talkcast podcasts
+- [LifeStance Health](analogous/lifestance-health) — Largest hybrid in-person + virtual outpatient mental-health provider; W-2 clinician model across 550+ centers in 33 states
+- [BetterHelp (Teladoc Health)](analogous/betterhelp-teladoc) — Teladoc's BetterHelp DTC virtual therapy; lessons from CAC erosion, weekly-pricing experiment, in-network pivot
+- [Brightside Health](analogous/brightside-health) — Virtual mental health with severe-illness niche; Crisis Care for elevated suicide risk, claims 77% no longer suicidal at 12 weeks
+- [Charlie Health](analogous/charlie-health) — Virtual IOP for high-acuity teens/young adults; cohort-grouped, license-aware multi-state model achieves 92%+ show rate
+- [Headspace](analogous/headspace) — Mindfulness app + virtual coaching/therapy/psychiatry; lessons on tiered self-care vs. clinical care, US Navy partnership
+- [Connections Health Solutions](analogous/connections-health-solutions) — Walk-in 24/7 behavioral-health crisis centers; ED-alternative model, 60-70% stabilized within 23 hours
+- [Hybrid Virtual + In-Person Care Outperforms Virtual-Only for SUD](design/hybrid-care-model) — Design principle: hybrid in-person + virtual care outperforms virtual-only for SUD; first-touch and rapport favor in-person
+- [Tiered Escalation Pathways with Named SLAs](design/tiered-escalation-pathways) — Design principle: name discrete escalation tiers (Watch / Reach Out / Crisis) with explicit SLAs, vs. a continuous risk score
+- [Clinician Pre-Contact Primer Pattern](design/clinician-pre-visit-primer) — Design pattern: AI-generated one-screen pre-contact primer for clinicians/coaches before reaching out to a flagged patient
+- [Huml × Community Clinic — Health Catalyst Pilot Pitch (April 2026)](research/huml-community-clinic-pitch-2026-04) — Huml's Apr 2026 Community Clinic / Health Catalyst pilot pitch deck — problem framing, solution, traction, two case studies
+- [Post-Discharge 90-Day Window](concepts/post-discharge-90-day-window) — The 90-day post-discharge window is the highest-relapse-risk period and huml's primary commercial value frame
+- [Self-Report Insufficiency in Early Relapse](concepts/self-report-insufficiency) — Why self-report fails in early relapse — minimization, dishonesty, and absent insight justify passive monitoring
+- [FQHC Deployment Context](concepts/fqhc-deployment-context) — FQHCs as a deployment context for huml — low-resource patients, integrated SUD/primary care, billing structure
+- [Recovery Coach (Peer Support Specialist)](entities/recovery-coach) — Recovery coach / peer support specialist — primary human-in-the-loop in huml's post-discharge and FQHC deployment
+- [Reframing Huml as a Post-Discharge Monitoring Layer](design/post-discharge-positioning) — Strategic reframing of huml as a post-discharge / community-care monitoring layer rather than an in-facility tool
+- [GPS / Geolocation](signals/geolocation-gps) — GPS / geolocation signal for routine deviation, geofence alerts, and meeting attendance verification
+- [Heart Rate Variability (HRV)](signals/heart-rate-variability) — HRV — autonomic regulation signal; strongest SUD wearable RCT (Eddie 2025) shows 64% AOD reduction with HRV biofeedback
+- [Heart Rate (HR)](signals/heart-rate) — Heart rate — continuous HR captures acute anxiety/panic episodes; panic disorder co-occurs with SUD at 28-40%
+- [Sleep Quality & Regularity](signals/sleep-quality-regularity) — Sleep — variability/regularity is the second-strongest relapse signal (OR 3.55x); SRI predicts AUD relapse
+- [SpO₂ / Respiratory Monitoring](signals/spo2-respiratory) — SpO₂ — nocturnal oxygen saturation; particularly relevant for OUD/MAT due to opioid-induced sleep apnea
+- [Physical Activity](signals/physical-activity) — Physical activity — recovery engagement & routine signal; SAMHSA/NIDA-endorsed adjunct in SUD treatment
+- [Eddie et al. 2025 — Wearable HRV Biofeedback RCT (JAMA Psychiatry)](research/eddie-hrv-biofeedback-rct-2025) — Eddie 2025 JAMA Psychiatry — n=115 RCT; HRV biofeedback wearable → 64% reduction in AOD use days
+- [Conroy et al. 2022 — Sleep Variability & Relapse Risk](research/conroy-sleep-variability-relapse-2022) — Conroy 2022 — Intraindividual sleep variability associated with 3.55x higher odds of relapse
+- [Carreiro et al. 2020 — Wearable Stress & Craving Monitoring](research/carreiro-wearable-stress-craving-2020) — Carreiro 2020 — foundational study; wrist-worn sensors detected stress (74.5%) and craving (75.7%) in SUD
+- [Forthcoming: Huml × Harvard McLean (Dr. Scott Lucas)](research/harvard-mclean-forthcoming) — Forthcoming Huml × Dr. Scott Lucas (Harvard McLean) study — biometric monitoring & craving in SUD recovery
+- [Clinical Decision Support Framing](concepts/clinical-decision-support-framing) — huml as clinical decision support — surfaces signals for clinician review; clinicians configure thresholds and decide
+- [PHQ-9 & GAD-7 Validated Assessments](concepts/phq9-gad7-assessments) — PHQ-9 / GAD-7 — gold-standard depression/anxiety screens; clinician-anchored baseline for biometric trend interpretation
+- [Panic-SUD Comorbidity](concepts/panic-sud-comorbidity) — Panic disorder co-occurs with SUD at 28-40% — clinical basis for HR-event monitoring in huml
+- [Canary Speech](analogous/canary-speech) — Canary Speech — voice biomarker tech provider; huml's exclusive behavioral-health partner; 9yr validation library
+- [ASAM Levels of Care](concepts/asam-levels-of-care) — ASAM levels of care (3.7 detox → 3.5/3.1 residential → 2.x PHP/IOP → OP) define episodes-of-care huml spans
+- [Episode of Care](concepts/episode-of-care) — Episode of care — clinical/billing unit; each ASAM level transition creates a new episode and a new MRN
+- [Episode-of-Care Boundary Problem](design/episode-of-care-boundary) — Design problem: ASAM episode transitions create MRN splits that break biometric continuity; identity reconciliation needed
+- [Huml Connect (Post-Discharge / Alumni Product)](product/huml-connect) — Huml Connect — post-discharge / alumni mobile app + family/peer accountability platform; revenue-share model
+- [Family / Loved-One](entities/family-loved-one) — Family / loved-one stakeholder — primary payer for Huml Connect, accountability node, and adoption lever
+- [Intervention Leverage Model](design/intervention-leverage-model) — Design philosophy: encode the intervention model (love + concrete consequences) into Huml Connect adoption and engagement
+- [AMA Prediction Algorithm](product/ama-prediction) — AMA-prediction algorithm — 120-datapoint model; key signal is variability oscillation, not monotonic decline
+- [Hummel Score](product/hummel-score) — Hummel score — composite wellness score combining biometrics + voice biomarker + assessments; gamified engagement metric
+- [Sober Sidekick](analogous/sober-sidekick) — Anonymous Reddit-style peer-support app for sober community; engagement-correlates-with-recovery model
+- [Whoop Teams](analogous/whoop-teams) — Whoop Teams — social comparison & accountability layer over biometric data; community gamification done well
+- [Oura Ring](analogous/oura-ring) — Oura Ring — best-in-class consumer wellness UI but interpretation-heavy and lacks longitudinal SUD relevance
+- [Whoop](analogous/whoop) — Whoop — biometric wearable with strain/recovery/sleep model; alcohol-sensitive HRV; community Teams feature
+- [Team Recovery](analogous/team-recovery) — Team Recovery — white-label alumni engagement app; acquired by Kipu April 2026 for est. $2.5–3M cash
+- [Kipu Customer Event — April 22–23, 2026 (First Annual)](research/kipu-conference-2026-04) — Kipu Customer Event Apr 22–23 2026 — 11 demo leads, 200–250 attendees, market signals, Team Recovery acquisition announcement
+- [Value-Based Care Transition](concepts/value-based-care-transition) — Value-based care transition — payers shifting from FFS to outcomes-based contracts within 2 years; objective data prerequisite
+- [Voice-AI Companion Pattern](design/voice-ai-companion) — Design pattern: voice-AI companion as primary post-discharge engagement surface; doubles as voice biomarker capture
+- [Robby Stempler (Co-CEO/Founder) Strategic Interview — April 2026](research/robby-interview-strategy-2026-04) — Robby Stempler (CEO) interview Apr 28 2026 — strategic vision for Huml Connect, voice-AI companion, and post-discharge play
+- [Gambling Addiction Expansion (Phase 3 Market)](concepts/gambling-addiction-expansion) — Gambling addiction as huml's projected Phase-3 expansion market — predicted to dwarf opioid crisis within 5 years
+- [Jenna Cooper (VP Implementation) Interview — April 14, 2026](research/jenna-internal-interview-2026-04) — Jenna Cooper (VP Implementation) interview Apr 14 2026 — onboarding flow, customer relationship patterns, dashboard usability gaps
+- [Lumina Recovery Onboarding Training — April 27, 2026](research/lumina-training-2026-04) — Lumina Recovery onboarding training Apr 27 2026 — 3 CA facilities, 4 watches deployed, surfaced real-time alert and email-uniqueness gaps
+- [Pretaa / Huml Health — Investment Memo & Strategic Plan](research/pretaa-investment-memo-2026) — Pretaa/Huml Health investment memo & strategic plan — full synthesis of business model, market, competition, evidence base
+- [Recovery Stability Index (RSI)](product/recovery-stability-index) — Recovery Stability Index (RSI) — Huml's unifying clinician-facing composite score across HRV, sleep, stress, SpO2, routine
+- [B2B Treatment Center Sales Motion](design/b2b-treatment-center-sales) — B2B treatment-center sales motion — buyers, contract structure, deployment, expansion path, what customers actually buy
+- [Customer Pain Points — Treatment Center](design/customer-pain-points-treatment-center) — Customer-flagged pain points from Kiwi/Emotion — sleep-reading reliability, anomaly polarity, accreditation report formats
+- [Direct SUD Biometric Competitors](analogous/direct-sud-biometric-competitors) — Direct SUD-biometric competitors — OpiAID, Behaivior, ViviHealth — closest thesis overlap with Huml
+- [Pricing & Unit Economics](concepts/pricing-unit-economics) — Huml's pricing model & current unit economics — $150/pt/mo list, $90 realized ARPU, 2.78x LTV:CAC
+- [Medical Director / Program Director](entities/medical-director) — Medical Director / Program Director — economic buyer at treatment facilities; owns rollout and outcomes reporting
+- [Case Manager](entities/case-manager) — Case Manager — enforces assessment compliance, re-engages non-responders, flags discharge readiness
+- [Nurse Practitioner](entities/nurse-practitioner) — Nurse Practitioner — monitors biometric signals especially around medication titration; clinical bridge between MD and floor
+- [What Customers Said About Huml at Kipu (Apr 2026)](research/kipu-erissa-customer-feedback-2026-04) — Operator feedback synthesis from Kipu conference + Erissa Health calls Apr 23-24 2026 — what landed, deal-breakers, demo pipeline
+- [Group Attendance Fraud Audit](product/group-attendance-fraud-audit) — Group-attendance fraud audit — GPS-verified attendance vs. group notes; unprompted high-demand use case at Kipu
+- [Locked-Down Device Story](design/locked-down-device-story) — Design pattern: locked-down device story (locked-iPhone analogy + AMA → Facebook Marketplace recovery) flips theft objection
+- [EHR Integration Beyond Kipu](design/ehr-integration-beyond-kipu) — Design problem: EHR integration outside Kipu (Net Smart MyAvatar NX, others) is the recurring non-Kipu deal-breaker
+- [Census & Admissions as Operator's #1 P&L Pain](concepts/census-admissions-pain) — Census/admissions is operator's #1 P&L pain — informs how Huml positions retention, AMA-prevention, and UR defense
+- [Surveillance vs. Support Framing](design/surveillance-vs-support-framing) — Design challenge: 45+ patients see watch as government surveillance, not support — onboarding language and consent UX must counter
+- [Sister Story as Trust Anchor](design/sister-story-trust-anchor) — Design pattern: Robby's sister's story as the why-they-trust-you anchor; lived-experience proof in B2B SUD sales
+- [Objective Data for Utilization Review](design/objective-data-for-ur) — Design pattern: objective biometric data as counter to AI-driven payer denials in utilization review
+- [Continuous Narrative Audit Trail](design/continuous-narrative-audit-trail) — Design pattern: continuous biometric narrative as audit trail for inconsistent provider/BHT/nurse documentation
+- [William Blair Behavioral Healthcare Mosaic — July 2024](research/william-blair-bh-mosaic-2024) — William Blair BH Mosaic Jul 2024 — demand exceeds supply, BH-IT lag, BH-IaaS investment thesis, $14T inequity cost
+- [Headway](analogous/headway) — Headway — therapist-credentialing/in-network platform; ~$2.3B valuation Jul 2024; 2-day time-to-care benchmark
+- [Lyra Health](analogous/lyra-health) — Lyra Health — employer-focused mental health benefits provider; 2-day time-to-care; 5-tier care model
+- [Spring Health](analogous/spring-health) — Spring Health — ML-driven Precision Mental Healthcare for employers; care navigators + matching algorithm
+- [Modern Health](analogous/modern-health) — Modern Health — preventative employer mental-health platform; coaches + therapists + self-service
+- [Grow Therapy](analogous/grow-therapy) — Grow Therapy — therapist-launch platform; $88M Series C Apr 2024; credentialing + EHR + matching
+- [Quartet Health](analogous/quartet-health) — Quartet Health — payer-partnered tech-enabled BH provider; SmartMatch routing across 36 states
+- [Eleos Health](analogous/eleos-health) — Eleos Health — BH-specific LLM ambient documentation; voice-semantic depression/anxiety detection
+- [Bamboo Health](analogous/bamboo-health) — Bamboo Health — real-time care-intelligence + PDMP + crisis routing; 1B+ patient encounters/yr
+- [NeuroFlow](analogous/neuroflow) — NeuroFlow — measurement-based-care platform for BH; acquired Owl 2024 to extend feedback-informed care
+- [Emotion Wellness — Product Training & Consultation Call (Mar 5, 2025)](research/emotion-wellness-training-call-2025-03) — Emotion Wellness (Jason) product training call Mar 5 2025 — multi-site IOP/PHP operator surfacing dashboard & workflow gaps
+- [Treatment Center Operator / Founder](entities/treatment-center-operator-founder) — Treatment Center Operator/Founder — owns the dashboard, P&L, and compliance; primary buyer for multi-site IOP/PHP
+- [Compliance Audit Report (DocuSign Pattern)](design/compliance-audit-report) — Design pattern: DocuSign-style assessment compliance audit report with one-click resend nudges per patient
+- [Anomaly Polarity & Positive Reinforcement Loop](design/anomaly-polarity-and-positive-reinforcement) — Design pattern: distinguish positive vs. negative anomalies and trigger therapeutic celebration loops for positive ones
+- [Assessments Decoupled from Hardware](design/assessments-decoupled-from-hardware) — Design principle: assessments must be a first-class product surface independent of wearable hardware presence

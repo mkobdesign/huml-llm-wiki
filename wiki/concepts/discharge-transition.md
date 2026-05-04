@@ -1,49 +1,47 @@
 ---
 type: clinical-concept
-tags: [discharge, transition-of-care, residential, alumni, relapse-risk]
-sources: ["Huml experience chat — Mike O'Brien & Tracy (Alter), Apr 16 2025"]
+tags: [discharge, alumni, ritual, residential, transition, post-discharge]
+sources: ["Tracy interview Apr 2025", "Tracy follow-up Apr 16 2025"]
 last-updated: 2025-04-16
 ---
 
 # Discharge Transition
 
 ## Summary
-The transition from residential SUD care back into the community is clinically the highest-risk window for relapse and the most important handoff in Huml's product scope. At Alter, the last ~72 hours before discharge follow a ritualized pattern: medication refills, final therapist meeting, a "rock out group" of affirmations from peers and staff, and a staff-signed card. After discharge, contact narrows to an alumni coordinator running monthly group therapy sessions; the facility only hears from the client again if they call back for re-admission.
+The discharge transition at a residential SUD facility is a high-emotion, ritualized window — typically the last ~72 hours of a residential stay — that combines logistics (med refills, final therapy session, paperwork) with emotional capstones designed to send the client out feeling supported and seen. At Alter Residential, this includes a **"rock-out group"** where staff and peers "tell them lots of warm fuzzy things about them" and a card signed by all staff. The ritual aims for a warm, hopeful exit — not a clinical hand-off.
 
-This is the bridge Huml's patient mobile app is meant to span — from continuous residential monitoring to patient-owned longitudinal tracking with voluntary facility visibility.
+This transition is also the highest-risk handoff in the recovery journey: the client is leaving a structured, supervised, low-stimulus environment for autonomy. After discharge, contact typically falls to a single alumni coordinator running monthly groups; there is no continuous clinical follow-up unless the client themselves reaches back out (often to ask to return). The asymmetry between the warmth of the goodbye ritual and the thinness of post-discharge contact is the structural opening huml's [post-discharge play](./post-discharge-90-day-window) targets.
 
 ## Details
 
-### The 72-hour window at Alter
-- Medication refills arranged.
-- Final therapy session.
-- "Rock out group" — a warm send-off with affirmations from staff and peers.
-- Staff-signed card as a keepsake.
-- Intent is to discharge on a warm emotional note.
+### Last ~72 hours (Alter Residential, per Tracy)
+- **Med refills** and prescription bridges arranged
+- **Final therapy session** with primary therapist
+- **Rock-out group** — staff + peer affirmations, explicitly emotional
+- **Staff-signed card** as a tangible artifact
+- Goal: "leaving on a real warm note"
 
-### What's absent (a design gap)
-- **No structured biometric baseline handoff.** The residential baseline built up over a client's stay does not travel with them in any user-facing way.
-- **No pre-discharge anomaly review.** Tracy notes there often aren't reliable precursors — "clients who are absolutely fine, and then all of a sudden they're trying to jump out of a window." That makes longitudinal data during and after discharge *more* valuable, not less, as a safety net.
-- **No proactive post-discharge check-in loop.** The facility doesn't reach out; the client reaches back in if they're in trouble.
-- **Family involvement is inconsistent.** Family is sometimes invited to a pre-discharge session depending on location; there is no standardized family-facing handoff.
+### What's missing from the standard transition
+- Typically **no biometric baseline handoff** to whatever post-discharge care exists
+- **No automatic continuation of monitoring** — watch is returned to the facility
+- **No clinical alerting** if the client deteriorates in the weeks after leaving
+- Alumni contact typically = monthly group + reactive (client calls if they need to come back)
 
-### Why this matters for Huml
-- The clinical literature is consistent that the early post-discharge window is peak relapse risk.
-- Huml has already built a personalized baseline during residential stay — throwing that away at discharge is a product-design choice, not a necessity.
-- A patient-owned continuity (mobile app + retained watch, patient-controlled sharing) preserves the baseline for both the patient's self-awareness and — with patient consent — for any alumni support they opt into.
-- But see [post-discharge data ethics](../design/post-discharge-data-ethics): the mechanism must be patient-initiated, not facility-initiated.
+### Warning signs that delay/block discharge
+Per Tracy: "instances of self-harm, suicidal ideation" — but "there aren't a ton of precursors. I'll have clients who are absolutely fine and then all of a sudden they're trying to jump out of a window." This unpredictability is itself a key argument for [passive biometric monitoring](./self-report-insufficiency) — clinicians cannot reliably forecast acute events from observable behavior alone.
 
-### Open questions for the clinician meeting
-- What signals, if any, in the final residential days currently inform discharge readiness?
-- Would clinicians want a "baseline handoff report" the client takes with them?
-- How should utilization review potentially use Huml data to justify length-of-stay decisions? (Tracy deferred this to the clinicians.)
-- What does the alumni coordinator's monthly group session currently rely on, and could patient-shared summaries add value there?
+### Ethical line on post-discharge data
+Facility staff generally consider it inappropriate to retain access to a discharged client's PHI. "They're not in our care anymore." Any post-discharge product must be *client-owned*, not a continuation of facility surveillance. See [Post-Discharge Data Ethics](../design/post-discharge-data-ethics).
 
 ## huml Relevance
-The discharge transition is the seam between Huml's two products — the facility dashboard and the patient mobile app. Getting the seam right (consent, baseline continuity, patient ownership, optional facility visibility) is what makes the two products one coherent care journey instead of two disconnected tools.
+The discharge ritual is an emotional high point that huml should *complement, not replace*. The product moment for introducing [Huml Connect](../product/huml-connect) — the patient-owned, post-discharge app — is during this 72-hour window, when the client is feeling supported and saying yes to continued care. Tying onboarding to the rock-out group / staff card moment converts the warmest moment of the residential stay into the entry point for ongoing self-monitoring. The watch handoff (or transition to a personal device) needs to be *the patient's choice*, not a facility-mandated continuation, to respect the post-discharge ethics line.
+
+It's also the moment where clinicians could most usefully document a *biometric baseline* — sleep, HRV, voice — that travels with the patient as a personal asset, not a facility asset.
 
 ## Related Pages
-- [Tracy Interview](../research/tracy-alter-interview-2025-04) — source
-- [Post-Discharge Data Ethics](../design/post-discharge-data-ethics) — governing constraint
-- [Kipu Integration](../product/kipu-integration) — where pre-discharge handoff artifacts would originate
-- [Voice Biomarkers](../signals/voice-biomarkers) — one signal worth continuing post-discharge with consent
+- [Post-Discharge 90-Day Window](./post-discharge-90-day-window) — highest-relapse-risk period that begins at discharge
+- [Post-Discharge Data Ethics](../design/post-discharge-data-ethics) — facility-side access constraints
+- [Huml Connect](../product/huml-connect) — patient-owned alumni surface
+- [Self-Report Insufficiency](./self-report-insufficiency) — why warning signs are missed
+- [Episode of Care](./episode-of-care) — discharge as episode boundary
+- [Tracy Interview](../research/tracy-alter-interview-2025-04) — source for ritual detail
