@@ -91,11 +91,11 @@ export function Sidebar({ groups }: SidebarProps) {
       {/* Logo */}
       <div className="px-4 py-5 border-b border-bg-border">
         <Link href="/" className="flex items-center gap-2.5 group">
-          <svg width="28" height="28" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <path
-              d="M12 8 V38 Q12 50 24 50 H32 Q44 50 44 38 V8"
+              d="M10 12 V38 C10 54,34 54,34 38 V20 C34 6,54 6,54 20 V54"
               stroke="currentColor"
-              strokeWidth="10"
+              strokeWidth="11"
               strokeLinecap="round"
               strokeLinejoin="round"
               className="text-text-primary group-hover:text-brand-amber-light transition-colors"
