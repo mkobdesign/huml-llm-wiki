@@ -27,6 +27,11 @@ export function GraphViewer({ data }: { data: GraphData }) {
   const [ready, setReady] = useState(false);
   const forcesApplied = useRef(false);
 
+  // Reset cursor on unmount so it doesn't stay as pointer after navigating away
+  useEffect(() => {
+    return () => { document.body.style.cursor = "default"; };
+  }, []);
+
   useEffect(() => {
     const measure = () => {
       if (containerRef.current) {
@@ -80,7 +85,7 @@ export function GraphViewer({ data }: { data: GraphData }) {
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
         ctx.shadowBlur = 6;
-        ctx.shadowColor = "#020817";
+        ctx.shadowColor = "#100f0d";
         ctx.fillStyle = isHovered ? "rgba(255,255,255,0.95)" : "rgba(240,246,255,0.75)";
         ctx.fillText(node.title, node.x ?? 0, (node.y ?? 0) + r + 4);
         ctx.shadowBlur = 0;
@@ -99,7 +104,12 @@ export function GraphViewer({ data }: { data: GraphData }) {
   }, []);
 
   return (
-    <div ref={containerRef} className="w-full h-full">
+    <div
+      ref={containerRef}
+      className="w-full h-full"
+      role="img"
+      aria-label={`Knowledge graph showing ${data.nodes.length} wiki pages and their connections`}
+    >
       <GraphDrawer nodeId={selectedNodeId} onClose={() => setSelectedNodeId(null)} />
       {!ready && (
         <div className="absolute inset-0 flex items-center justify-center text-text-muted text-sm pointer-events-none">
@@ -113,8 +123,8 @@ export function GraphViewer({ data }: { data: GraphData }) {
           graphData={data as never}
           width={dimensions.width}
           height={dimensions.height}
-          backgroundColor="#020817"
-          linkColor={() => "rgba(30,58,95,0.55)"}
+          backgroundColor="#100f0d"
+          linkColor={() => "rgba(46,42,34,0.8)"}
           linkWidth={1}
           nodeCanvasObject={paintNode as never}
           nodeCanvasObjectMode={() => "replace"}

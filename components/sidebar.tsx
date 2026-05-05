@@ -32,7 +32,6 @@ function SidebarSection({
   currentPath: string;
 }) {
   const hasActive = pages.some((p) => currentPath === `/wiki/${p.slug.join("/")}`);
-  // Stable initial value avoids server/client hydration mismatch from usePathname()
   const [open, setOpen] = useState(dir === "research");
   useEffect(() => {
     if (hasActive) setOpen(true);
@@ -42,6 +41,7 @@ function SidebarSection({
     <div>
       <button
         onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
         className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-muted hover:text-text-secondary hover:bg-bg-hover transition-colors"
       >
         <span className="text-text-muted">{DIR_ICONS[dir] ?? <Layers size={14} />}</span>
@@ -64,7 +64,7 @@ function SidebarSection({
                 className={cn(
                   "block px-3 py-1.5 rounded-lg text-xs transition-all duration-150 truncate",
                   active
-                    ? "bg-brand-blue/15 text-brand-blue-light border border-brand-blue/20"
+                    ? "bg-brand-amber/12 text-brand-amber-light border border-brand-amber/20"
                     : "text-text-secondary hover:text-text-primary hover:bg-bg-hover"
                 )}
               >
@@ -91,11 +91,18 @@ export function Sidebar({ groups }: SidebarProps) {
       {/* Logo */}
       <div className="px-4 py-5 border-b border-bg-border">
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-7 h-7 rounded-lg bg-gradient-brand flex items-center justify-center shadow-lg shadow-brand-blue/20">
-            <span className="text-white text-xs font-bold">H</span>
-          </div>
+          <svg width="28" height="28" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+            <path
+              d="M12 8 V38 Q12 50 24 50 H32 Q44 50 44 38 V8"
+              stroke="currentColor"
+              strokeWidth="10"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="text-text-primary group-hover:text-brand-amber-light transition-colors"
+            />
+          </svg>
           <div>
-            <div className="text-sm font-bold text-text-primary group-hover:text-brand-blue-light transition-colors">
+            <div className="text-sm font-bold text-text-primary group-hover:text-brand-amber-light transition-colors">
               huml wiki
             </div>
             <div className="text-xs text-text-muted">design memory</div>
@@ -110,7 +117,7 @@ export function Sidebar({ groups }: SidebarProps) {
           className={cn(
             "flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors mb-2",
             pathname === "/"
-              ? "bg-brand-blue/15 text-brand-blue-light border border-brand-blue/20"
+              ? "bg-brand-amber/12 text-brand-amber-light border border-brand-amber/20"
               : "text-text-secondary hover:text-text-primary hover:bg-bg-hover"
           )}
         >
@@ -133,7 +140,7 @@ export function Sidebar({ groups }: SidebarProps) {
             className={cn(
               "flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors",
               pathname === "/graph"
-                ? "bg-brand-purple/15 text-brand-purple-light border border-brand-purple/20"
+                ? "bg-brand-amber/12 text-brand-amber-light border border-brand-amber/20"
                 : "text-text-secondary hover:text-text-primary hover:bg-bg-hover"
             )}
           >

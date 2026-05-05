@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Sidebar } from "@/components/sidebar";
+import { AppShell } from "@/components/app-shell";
 import { SearchFAB } from "@/components/search-fab";
 import { getPageGroups } from "@/lib/wiki";
 
@@ -16,12 +16,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className="dark">
       <body className="bg-bg-base text-text-primary min-h-screen">
         <div className="aurora-bg" />
-        <div className="relative z-10 flex min-h-screen">
-          <Sidebar groups={groups} />
-          <main className="flex-1 min-w-0 overflow-y-auto">
-            {children}
-          </main>
-        </div>
+        <AppShell groups={groups}>
+          {children}
+        </AppShell>
         <SearchFAB />
       </body>
     </html>

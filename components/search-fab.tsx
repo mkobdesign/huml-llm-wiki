@@ -111,45 +111,50 @@ export function SearchFAB() {
 
   return (
     <div ref={containerRef} className="fixed top-4 right-4 z-50 flex items-start justify-end gap-2">
-      {/* Search panel — expands to the left of the FAB */}
+      {/* Search panel */}
       {open && (
-        <div className="w-96 rounded-xl border border-white/10 bg-[#0a1628]/95 backdrop-blur-md shadow-2xl overflow-hidden">
+        <div className="w-[min(24rem,calc(100vw-2rem))] rounded-xl border border-bg-border bg-bg-surface/95 backdrop-blur-md shadow-2xl overflow-hidden">
           {/* Input */}
-          <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/8">
-            <Search size={16} className="text-slate-400 shrink-0" />
+          <div className="flex items-center gap-3 px-4 py-3.5 border-b border-bg-border">
+            <Search size={16} className="text-text-muted shrink-0" />
             <input
               ref={inputRef}
+              role="combobox"
+              aria-expanded={results.length > 0}
+              aria-controls="search-results"
+              aria-autocomplete="list"
+              aria-activedescendant={activeIndex >= 0 ? `result-${activeIndex}` : undefined}
               value={query}
               onChange={handleChange}
               onKeyDown={handleKeyDown}
               placeholder="Search wiki…"
-              className="flex-1 bg-transparent text-base text-white placeholder:text-slate-500 outline-none pl-2"
+              className="flex-1 bg-transparent text-base text-text-primary placeholder:text-text-dim outline-none"
             />
             {loading && (
-              <span className="w-3.5 h-3.5 rounded-full border-2 border-blue-400/40 border-t-blue-400 animate-spin shrink-0" />
+              <span className="w-3.5 h-3.5 rounded-full border-2 border-brand-amber/40 border-t-brand-amber animate-spin shrink-0" />
             )}
           </div>
 
           {/* Results */}
           {results.length > 0 && (
-            <ul className="max-h-96 overflow-y-auto py-1">
+            <ul id="search-results" role="listbox" aria-label="Search results" className="max-h-96 overflow-y-auto py-1">
               {results.map((r, i) => (
-                <li key={r.slug.join("/")} >
+                <li key={r.slug.join("/")} role="option" id={`result-${i}`} aria-selected={i === activeIndex}>
                   <button
                     onClick={() => navigate(r)}
                     onMouseEnter={() => setActiveIndex(i)}
                     className={cn(
                       "w-full text-left px-3 py-2.5 transition-colors",
-                      i === activeIndex ? "bg-blue-600/20" : "hover:bg-white/5"
+                      i === activeIndex ? "bg-brand-amber/10" : "hover:bg-bg-hover"
                     )}
                   >
                     <div className="flex items-center gap-2 mb-0.5">
-                      <span className="text-sm font-medium text-white truncate flex-1">
+                      <span className="text-sm font-medium text-text-primary truncate flex-1">
                         {highlightMatch(r.title, query)}
                       </span>
                       <TypeBadge type={r.type} />
                     </div>
-                    <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-text-secondary line-clamp-2 leading-relaxed">
                       {r.summary}
                     </p>
                   </button>
@@ -160,28 +165,29 @@ export function SearchFAB() {
 
           {/* Empty state */}
           {!loading && query.length >= 2 && results.length === 0 && (
-            <p className="px-3 py-4 text-xs text-slate-500 text-center">
+            <p className="px-3 py-4 text-xs text-text-muted text-center">
               No results for &ldquo;{query}&rdquo;
             </p>
           )}
 
           {/* Hint */}
           {query.length < 2 && (
-            <p className="px-3 py-3 text-xs text-slate-600 text-center">
+            <p className="px-3 py-3 text-xs text-text-dim text-center">
               Type at least 2 characters
             </p>
           )}
         </div>
       )}
 
-      {/* FAB button — always on the right */}
+      {/* FAB button */}
       <button
         onClick={() => setOpen((v) => !v)}
         className={cn(
           "w-11 h-11 rounded-full flex items-center justify-center shadow-lg transition-all duration-200 shrink-0",
-          "bg-blue-600/90 hover:bg-blue-500 border border-blue-400/30",
-          "text-white backdrop-blur-sm",
-          open && "bg-slate-700/90 hover:bg-slate-600 border-slate-500/40"
+          "border text-text-primary backdrop-blur-sm",
+          open
+            ? "bg-bg-hover border-bg-border"
+            : "bg-brand-amber/90 hover:bg-brand-amber border-brand-amber-dim/50 text-white"
         )}
         aria-label={open ? "Close search" : "Search (/)"}
       >
@@ -198,7 +204,7 @@ function highlightMatch(text: string, query: string) {
   return (
     <>
       {text.slice(0, idx)}
-      <mark className="bg-blue-500/30 text-blue-200 rounded-sm">{text.slice(idx, idx + query.length)}</mark>
+      <mark className="bg-brand-amber/25 text-brand-amber-light rounded-sm">{text.slice(idx, idx + query.length)}</mark>
       {text.slice(idx + query.length)}
     </>
   );

@@ -1,6 +1,6 @@
-import { WikiCard } from "@/components/wiki-card";
+import Link from "next/link";
+import { TypeBadge } from "@/components/type-badge";
 import { getAllPages, DIR_LABELS, DIR_ORDER } from "@/lib/wiki";
-import { BookOpen, Zap, FileText, Layers } from "lucide-react";
 
 export default function Home() {
   const pages = getAllPages();
@@ -20,64 +20,51 @@ export default function Home() {
     ...Object.keys(byDir).filter((d) => !DIR_ORDER.includes(d)),
   ];
 
-  const stats = [
-    { label: "Total pages", value: pages.length, icon: <FileText size={16} /> },
-    { label: "Sections", value: Object.keys(byDir).length, icon: <Layers size={16} /> },
-    { label: "Research notes", value: byDir["research"]?.length ?? 0, icon: <BookOpen size={16} /> },
-    { label: "Signals", value: byDir["signals"]?.length ?? 0, icon: <Zap size={16} /> },
-  ];
-
   return (
-    <div className="max-w-6xl mx-auto px-8 py-12">
+    <div className="max-w-3xl mx-auto px-6 sm:px-8 py-12">
       {/* Hero */}
-      <div className="mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/10 border border-brand-blue/20 text-xs text-brand-blue-light mb-6">
-          <span className="w-1.5 h-1.5 rounded-full bg-brand-blue animate-pulse-slow" />
-          Design memory — continuously updated
-        </div>
-
-        <h1 className="text-4xl font-bold mb-4">
-          <span className="gradient-text">huml health</span>
-          <br />
-          <span className="text-text-secondary font-normal text-3xl">research wiki</span>
+      <div className="mb-14">
+        <h1 className="text-5xl font-bold tracking-tight text-text-primary leading-none mb-3">
+          huml <span className="text-brand-amber-light">health</span>
         </h1>
-
-        <p className="text-text-secondary max-w-xl leading-relaxed">
+        <p className="font-mono text-m uppercase tracking-widest text-text-muted mb-6">
+          research wiki
+        </p>
+        <p className="text-text-secondary leading-relaxed max-w-lg">
           A living knowledge base synthesized from user research, clinical literature, and product
           exploration. Ingest a source to grow it.
         </p>
-      </div>
-
-      {/* Stats */}
-      <div className="grid grid-cols-4 gap-3 mb-12">
-        {stats.map((stat) => (
-          <div
-            key={stat.label}
-            className="rounded-xl border border-bg-border bg-bg-card px-4 py-4"
-          >
-            <div className="flex items-center gap-2 text-text-muted mb-2">
-              {stat.icon}
-              <span className="text-xs">{stat.label}</span>
-            </div>
-            <div className="text-2xl font-bold text-text-primary">{stat.value}</div>
-          </div>
-        ))}
       </div>
 
       {/* Sections */}
       <div className="space-y-10">
         {orderedDirs.map((dir) => (
           <section key={dir}>
-            <div className="flex items-center gap-3 mb-4">
-              <h2 className="text-sm font-semibold uppercase tracking-widest text-text-muted">
+            <div className="flex items-baseline gap-3 mb-2">
+              <h2 className="text-xs font-semibold uppercase tracking-widest text-text-muted">
                 {DIR_LABELS[dir] ?? dir}
               </h2>
+              <span className="text-xs text-text-dim tabular-nums">{byDir[dir].length}</span>
               <div className="flex-1 h-px bg-bg-border" />
-              <span className="text-xs text-text-dim">{byDir[dir].length}</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+
+            <div>
               {byDir[dir].map((page) => (
-                <WikiCard key={page.slug.join("/")} page={page} />
+                <Link
+                  key={page.slug.join("/")}
+                  href={`/wiki/${page.slug.join("/")}`}
+                  className="group flex items-center gap-3 py-3 border-b border-bg-border/50 last:border-0 -mx-2 px-2 rounded transition-colors duration-150 hover:bg-bg-hover"
+                >
+                  <TypeBadge type={page.type} />
+                  <span className="flex-1 text-base sm:text-sm text-text-secondary group-hover:text-text-primary transition-colors truncate min-w-0">
+                    {page.title}
+                  </span>
+                  {page.lastUpdated && (
+                    <span className="text-xs text-text-dim shrink-0 tabular-nums">
+                      {page.lastUpdated}
+                    </span>
+                  )}
+                </Link>
               ))}
             </div>
           </section>
@@ -87,7 +74,13 @@ export default function Home() {
       {pages.length === 0 && (
         <div className="text-center py-24 text-text-muted">
           <p className="text-lg mb-2">No pages yet</p>
-          <p className="text-sm">Run <code className="text-brand-purple-light">npm run ingest &lt;source&gt;</code> to get started</p>
+          <p className="text-sm">
+            Run{" "}
+            <code className="font-mono text-brand-amber-light">
+              npm run ingest &lt;source&gt;
+            </code>{" "}
+            to get started.
+          </p>
         </div>
       )}
     </div>

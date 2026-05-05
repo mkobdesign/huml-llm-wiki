@@ -8,8 +8,8 @@ export function WikiCard({ page, className }: { page: WikiPage; className?: stri
 
   return (
     <Link href={href} className={cn("block group", className)}>
-      <div className="relative h-full rounded-xl border border-bg-border bg-bg-card p-5 transition-all duration-200 hover:border-brand-blue/40 hover:bg-bg-hover hover:shadow-lg hover:shadow-brand-blue/5">
-        {/* Gradient overlay on hover */}
+      <div className="relative h-full rounded-xl border border-bg-border bg-bg-card p-5 transition-all duration-200 hover:border-brand-amber/30 hover:bg-bg-hover hover:shadow-lg hover:shadow-brand-amber/5">
+        {/* Subtle warm tint on hover */}
         <div className="absolute inset-0 rounded-xl bg-gradient-card opacity-0 transition-opacity duration-200 group-hover:opacity-100 pointer-events-none" />
 
         <div className="relative">
@@ -20,7 +20,7 @@ export function WikiCard({ page, className }: { page: WikiPage; className?: stri
             )}
           </div>
 
-          <h3 className="text-sm font-semibold text-text-primary mb-2 line-clamp-2 group-hover:text-brand-blue-light transition-colors">
+          <h3 className="text-sm font-semibold text-text-primary mb-2 line-clamp-2 group-hover:text-brand-amber-light transition-colors">
             {page.title}
           </h3>
 
