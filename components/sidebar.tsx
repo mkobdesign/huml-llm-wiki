@@ -91,16 +91,7 @@ export function Sidebar({ groups }: SidebarProps) {
       {/* Logo */}
       <div className="px-4 py-5 border-b border-bg-border">
         <Link href="/" className="flex items-center gap-2.5 group">
-          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path
-              d="M10 12 V38 C10 54,34 54,34 38 V20 C34 6,54 6,54 20 V54"
-              stroke="currentColor"
-              strokeWidth="11"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="text-text-primary group-hover:text-brand-amber-light transition-colors"
-            />
-          </svg>
+          <img src="/logo.webp" alt="" aria-hidden="true" width={28} height={28} className="object-contain" />
           <div>
             <div className="text-sm font-bold text-text-primary group-hover:text-brand-amber-light transition-colors">
               huml wiki
