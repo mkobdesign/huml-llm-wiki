@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { ChevronRight, Microscope, Palette, Box, Users, Activity, BookOpen, Layers, Home, Network } from "lucide-react";
+import { ChevronRight, Microscope, Palette, Box, Users, Activity, BookOpen, Layers, Home, Network, BarChart2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DIR_LABELS, DIR_ORDER } from "@/lib/wiki-types";
 import type { WikiPage } from "@/lib/wiki-types";
@@ -125,7 +125,7 @@ export function Sidebar({ groups }: SidebarProps) {
           />
         ))}
 
-        <div className="pt-2 mt-2 border-t border-bg-border">
+        <div className="pt-2 mt-2 border-t border-bg-border flex flex-col gap-0.5">
           <Link
             href="/graph"
             className={cn(
@@ -137,6 +137,19 @@ export function Sidebar({ groups }: SidebarProps) {
           >
             <Network size={14} />
             <span>Graph Viewer</span>
+          </Link>
+          <div className="my-1 border-t border-bg-border/60" />
+          <Link
+            href="/feature-analysis"
+            className={cn(
+              "flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors",
+              pathname === "/feature-analysis"
+                ? "bg-brand-amber/12 text-brand-amber-light border border-brand-amber/20"
+                : "text-text-secondary hover:text-text-primary hover:bg-bg-hover"
+            )}
+          >
+            <BarChart2 size={14} />
+            <span>Feature Analysis</span>
           </Link>
         </div>
       </nav>
