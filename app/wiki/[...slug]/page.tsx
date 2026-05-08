@@ -70,7 +70,7 @@ export default async function WikiPage({ params }: Props) {
 
       {/* Content */}
       <div className="rounded-xl border border-bg-border bg-bg-card px-8 py-8">
-        <MarkdownRenderer content={page.content} />
+        <MarkdownRenderer content={page.content} baseSlug={page.slug} />
       </div>
 
       {/* Sources */}

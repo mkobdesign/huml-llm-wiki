@@ -114,7 +114,7 @@ export function GraphDrawer({ nodeId, onClose }: Props) {
                 </div>
               )}
 
-              <MarkdownRenderer content={page.content} />
+              <MarkdownRenderer content={page.content} baseSlug={page.slug} />
 
               {page.sources.length > 0 && (
                 <div className="mt-8 pt-6 border-t border-bg-border">

@@ -6,9 +6,25 @@ import Link from "next/link";
 
 interface Props {
   content: string;
+  baseSlug?: string[];
 }
 
-export function MarkdownRenderer({ content }: Props) {
+function resolveWikiHref(href: string, baseSlug?: string[]): string {
+  const clean = href.replace(/\.md$/, "");
+  if (clean.startsWith("/wiki/")) return clean;
+  if (clean.startsWith("/")) return clean;
+  // Relative link — resolve against the page's directory
+  const dir = baseSlug ? baseSlug.slice(0, -1) : [];
+  const parts = clean.split("/");
+  const resolved = [...dir];
+  for (const part of parts) {
+    if (part === "..") resolved.pop();
+    else if (part !== ".") resolved.push(part);
+  }
+  return `/wiki/${resolved.join("/")}`;
+}
+
+export function MarkdownRenderer({ content, baseSlug }: Props) {
   return (
     <div className="prose prose-invert prose-sm max-w-none">
       <ReactMarkdown
@@ -18,10 +34,9 @@ export function MarkdownRenderer({ content }: Props) {
             if (!href) return <span>{children}</span>;
             const isInternal = !href.startsWith("http") && !href.startsWith("//");
             if (isInternal) {
-              const slug = href.replace(/^\/wiki\//, "").replace(/\.md$/, "");
               return (
                 <Link
-                  href={`/wiki/${slug}`}
+                  href={resolveWikiHref(href, baseSlug)}
                   className="text-brand-amber-light hover:text-brand-amber underline decoration-brand-amber/30 hover:decoration-brand-amber transition-colors"
                 >
                   {children}
